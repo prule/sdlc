@@ -9,22 +9,10 @@ The pipeline itself lives in the **[sdlc-pipeline](https://github.com/prule/sdlc
 plugin so it can be reused and updated across projects. This repo is the product it builds (a public,
 read-only movie catalog API) plus the project-specific inputs the pipeline reads.
 
-> **New here?** Read this file top to bottom once. Day to day, you mostly write a use case, run
-> `/sdlc-pipeline:build-use-case`, and answer the two gates.
-
----
-
-## TL;DR — build a use case
-
-```
-/sdlc-pipeline:write-use-case <rough idea>              # draft use-cases/UC-<n>-<slug>.md, review it
-/sdlc-pipeline:build-use-case use-cases/UC-<n>-<slug>.md  # run the pipeline, answer the two gates
-```
-
-`build-use-case` cuts a `feat/uc-<n>-<slug>` branch from `develop`, drives the agents, and pauses at
-**Gate 1** (approve the plan) and **Gate 2** (approve the finished change). Every run ends with a
-retrospective in [retrospectives/](retrospectives/) and a session report in `reports/sessions/` —
-commit both with the change, then open a PR into `develop`.
+> **How work is done now:** one [backlog](BACKLOG.md) item at a time, by the lightweight process in
+> [CLAUDE.md](CLAUDE.md): propose, apply, review, fix, draft PR, archive, retro, merge into `develop`,
+> with no agent pipeline or gates. The pipeline sections below describe how the earlier use cases were
+> built.
 
 ---
 
