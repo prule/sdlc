@@ -68,8 +68,8 @@ The plugin's agents carry roles and judgment; this repo supplies everything proj
 To change *how work is done here*, edit `standards/` or the profile. To change *how the pipeline
 works*, change the plugin (develop it locally with `claude --plugin-dir <clone>`).
 
-The OpenSpec skills (`.claude/skills/openspec-*`, `.claude/commands/opsx/`) are installed by
-`openspec init` and stay in this repo.
+The OpenSpec skills (`.agents/skills/openspec-*`, linked from `.claude/skills/`) are installed by
+`openspec init --scope project` and stay in this repo.
 
 ---
 

@@ -14,7 +14,7 @@ FROM mcr.microsoft.com/devcontainers/base:ubuntu-24.04
 ARG NODE_VERSION=22
 # OpenSpec CLI — the committed .claude/skills/openspec-* skills require it. Use
 # the SCOPED package; the bare `openspec` on npm is an empty placeholder.
-ARG OPENSPEC_VERSION=1.9.0
+ARG OPENSPEC_VERSION=2.4.2
 # Redocly CLI — bundles the split OpenAPI spec before openapi-generator (PLAT-002)
 # and lints it in CI. Pinned for reproducible bundling.
 ARG REDOCLY_VERSION=2.4.0
