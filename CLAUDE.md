@@ -52,3 +52,30 @@ provides the agents and `/sdlc-pipeline:build-use-case`, which takes a use case 
 OpenSpec. **[.claude/sdlc-profile.md](.claude/sdlc-profile.md)** gives the agents this project's commands,
 implementation rules and review checklists; `openspec/config.yaml` holds the design-time rules. Every run
 writes a record in `retrospectives/`. See `README.md`.
+
+## Engineering rules
+
+Follow the engineering rules, loaded here from `docs/rules/`. Say so before deviating. `standards/` refines them for this project; where they differ, `standards/` wins.
+
+@docs/rules/rules/core.md
+@docs/rules/rules/security.md
+@docs/rules/rules/operations.md
+@docs/rules/rules/testing.md
+@docs/rules/rules/docs.md
+@docs/rules/rules/subsystems.md
+@docs/rules/rules/data.md
+@docs/rules/rules/jvm.md
+
+`docs/rules/` is vendored from github.com/prule/engineering-rules. **Never edit it here.** Change it upstream, then pull with `git subtree pull --prefix docs/rules https://github.com/prule/engineering-rules.git main --squash`. A PR that pulls it gets a merge commit, not a squash, so the `git-subtree-split` line survives for the next pull.
+
+## Deviations from the rules
+
+- PRs target `develop`, as above.
+
+## Not yet aligned with the rules
+
+These predate the engineering rules. They are gaps to close, not choices; do not copy them.
+
+- No `./run` script, `.editorconfig`, `renovate.json` or `sonar-project.properties`; CI calls Gradle directly.
+- No `gradle/libs.versions.toml`: versions are in `build.gradle.kts`.
+- No Markdown formatter, and Actions are pinned by tag, not digest.

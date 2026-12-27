@@ -5,6 +5,9 @@ skillsScope: project
 
 # Shown to AI when creating artifacts (proposal, design, spec, tasks).
 context: |
+  Conventions: follow the rules in `docs/rules/rules/` that `CLAUDE.md` loads. This
+  block adds only what is specific to this product.
+
   Tech stack:
     - Java 25 (use modern language features: records, sealed types, pattern matching, virtual threads)
     - Spring Boot 3.x (Spring Web, Spring Data JPA, Bean Validation)
