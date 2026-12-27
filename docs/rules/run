@@ -1,0 +1,48 @@
+#!/usr/bin/env bash
+# Project tasks: ./run <task>
+#
+#   setup    install the pinned tools and register the git hooks
+#   dev      not applicable (no app)
+#   build    not applicable (nothing ships)
+#   test     format, then check the rules files and the scripts
+#   verify   the done-check: check only, never rewrites
+set -euo pipefail
+cd "$(dirname "$0")"
+
+task="${1:-help}"
+
+markdown() { git ls-files -z '*.md' | xargs -0 uv run mdformat "$@"; }
+
+check() {
+  shellcheck run .githooks/*
+  uv run ruff check
+  uv run pyright
+  uv run pytest -q
+  uv run pip-audit
+  uv run python scripts/check_rules.py
+}
+
+verify() {
+  uv run ruff format --check
+  markdown --check
+  check
+}
+
+case "$task" in
+  setup)
+    command -v uv >/dev/null || { echo "missing: uv 0.13.17 (pipx install uv==0.13.17)" >&2; exit 1; }
+    uv sync --locked
+    git config core.hooksPath .githooks
+    ;;
+  dev | build) echo "$task: not applicable, this repo holds documents and ships nothing" >&2; exit 1 ;;
+  test)
+    if [ -n "${CI:-}" ]; then verify; exit; fi
+    uv run ruff format
+    uv run ruff check --fix
+    markdown
+    check
+    ;;
+  verify) verify ;;
+  help) sed -n '2,8p' "$0" | sed 's/^# \{0,1\}//' ;;
+  *) echo "unknown task: $task" >&2; "$0" help >&2; exit 2 ;;
+esac

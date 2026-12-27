@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+# Format the staged Markdown and Python files, and re-stage only those.
+# shortcut: a partly staged file is staged whole after formatting; stage whole files if that matters.
+set -euo pipefail
+# core.hooksPath makes git skip .git/hooks, where the VM's secret scan lives.
+if command -v devvm-secret-scan > /dev/null; then devvm-secret-scan || exit 1; fi
+
+mapfile -t md < <(git diff --cached --name-only --diff-filter=ACMR -- '*.md')
+mapfile -t py < <(git diff --cached --name-only --diff-filter=ACMR -- '*.py')
+
+if ((${#md[@]})); then
+  uv run mdformat "${md[@]}"
+  git add -- "${md[@]}"
+fi
+if ((${#py[@]})); then
+  uv run ruff format "${py[@]}"
+  git add -- "${py[@]}"
+fi

@@ -1,0 +1,34 @@
+[project]
+name = "engineering-rules"
+version = "0.0.0"
+requires-python = "==3.12.*"
+
+[dependency-groups]
+dev = [
+  "mdformat==1.0.0",
+  "mdformat-gfm==1.0.0",
+  "pyright==1.1.414",
+  "pip-audit==2.10.1",
+  "pytest==9.2.0",
+  "pytest-cov==7.1.0",
+  "ruff==0.17.8",
+]
+
+[tool.uv]
+package = false
+required-version = "==0.13.17"
+
+[tool.ruff.lint]
+select = ["F", "B"]
+
+[tool.pyright]
+include = ["scripts"]
+extraPaths = ["scripts"]
+typeCheckingMode = "strict"
+
+[tool.pytest.ini_options]
+testpaths = ["scripts"]
+addopts = "--cov=scripts --cov-report=xml --cov-report=term-missing"
+
+[tool.coverage.run]
+omit = ["scripts/test_*.py"]
