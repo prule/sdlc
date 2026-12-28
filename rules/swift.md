@@ -16,4 +16,4 @@
 - No check runs on a GitHub macOS runner, because of its cost. The `pre-push` hook runs `./run verify`; CI keeps only what runs on Linux, such as release-please. Verify a Renovate pull request locally before merging it.
 - There is no e2e suite. Run the app after a UI or concurrency change: Swift 6 can crash at run time on code that compiled.
 - Use standard controls. Every icon-only control has an `accessibilityLabel`.
-- Before anyone else runs the app, it needs a Developer ID signature and notarisation. Record the gap in `CLAUDE.md` until then.
+- Before anyone else runs the app, it needs a Developer ID signature and notarisation. Record the gap in `AGENTS.md` until then.

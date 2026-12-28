@@ -20,6 +20,6 @@ Load with `web.md`. Build with electron-vite and electron-builder.
 ## Electron: testing and release
 
 - E2E uses Playwright's `_electron` against the packaged build, with its own `userData` directory per test. CI runs it on Linux under Xvfb, never on a macOS runner.
-- Tag a test that needs a real desktop. Run those on a Mac before merging, as a `./run` task named in `CLAUDE.md`.
+- Tag a test that needs a real desktop. Run those on a Mac before merging, as a `./run` task named in `AGENTS.md`.
 - Rebuild native modules with `@electron/rebuild` for each platform and architecture you ship.
-- Before release outside the team: code signing, notarisation, and auto-update only from a signed release. Record the gap in `CLAUDE.md` until then.
+- Before release outside the team: code signing, notarisation, and auto-update only from a signed release. Record the gap in `AGENTS.md` until then.
