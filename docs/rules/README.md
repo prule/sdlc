@@ -23,13 +23,15 @@ The engineering constitution as short rules files that an agent loads on every t
 
 `core.md` says what every repo needs (a formatter, a linter, null-safety, coverage) as roles. Each stack file names the tool that fills each role in its `## Tools` section.
 
-Vendor the repo as a git subtree and import the files that apply from the project's `CLAUDE.md`:
+Vendor the repo as a git subtree and list the files that apply in the project's `AGENTS.md`:
 
 ```bash
 git subtree add --prefix docs/rules https://github.com/prule/engineering-rules.git main --squash
 ```
 
 ```markdown
+If your tool does not expand the `@` lines below, open and read each of those files before you start.
+
 @docs/rules/rules/core.md
 @docs/rules/rules/security.md
 @docs/rules/rules/operations.md
@@ -40,6 +42,8 @@ git subtree add --prefix docs/rules https://github.com/prule/engineering-rules.g
 @docs/rules/rules/data.md
 @docs/rules/rules/web.md
 ```
+
+`AGENTS.md` is the one file every coding agent reads. Next to it, `CLAUDE.md` holds the line `@AGENTS.md`, plus anything only Claude Code needs. Claude Code expands `@` lines, also inside `AGENTS.md`; most other tools do not, hence the sentence above the list. Keep `CLAUDE.md` even with nothing to add: Claude Code skips `AGENTS.md` when a parent folder has a `CLAUDE.md`.
 
 Pull updates with `git subtree pull` and the same arguments. Merge a pull request that adds or pulls the rules with a merge commit: a squash removes the `git-subtree-split` line the next pull needs. Never edit the vendored copy; change this repo instead.
 

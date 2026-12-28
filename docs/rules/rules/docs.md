@@ -1,12 +1,12 @@
 ## Docs: every repo
 
-- A root `CLAUDE.md` under 50 lines: the `./run` tasks, conventions that differ from these rules (with the ADR), gotchas, and files never to edit. Every command must work. Never restate these rules; prefer a hook or CI check to a line.
-- `README.md` fits one screen: what it is, how to run it (the `./run` tasks), required environment variables. Every command works from a clean clone. Point at the pinned version file (`.node-version`), never repeat a version. Link, do not restate.
+- A root `AGENTS.md` under 50 lines: the `./run` tasks, conventions that differ from these rules (with the ADR), gotchas, and files never to edit. Every command works. Never restate these rules; prefer a hook or CI check to a line. `CLAUDE.md` is `@AGENTS.md` plus Claude-only lines.
+- `README.md` fits one screen: what it is, how to run it (the `./run` tasks), required environment variables. Every command works from a clean clone. Point at the pinned version file (`.node-version`), never repeat a version. Link, never restate.
 - Write an ADR in `docs/adr/NNNN-short-noun-phrase.md` for any decision that is costly to reverse, and for any deviation from these rules; never for a reversible choice. Status is `Proposed`, `Accepted`, `Superseded by NNNN` or `Deprecated`. Context with the rejected options, decision, consequences including the bad ones. Never edit an accepted ADR; supersede it. Cite its number in a comment where code depends on it.
 - Generate API docs, types and the changelog. Never hand-edit generated files.
 - Update docs in the commit that makes them wrong.
-- Diagrams are Mermaid, next to the prose, with labelled edges: one idea and at most 12 nodes each. `sequenceDiagram` for interactions, `stateDiagram-v2` for lifecycles, `erDiagram` for data, `flowchart` for structure.
-- Docstrings on the public surface only, stating the contract: parameters, return value and what it throws.
+- Diagrams are Mermaid, next to prose, with labelled edges: one idea and at most 12 nodes each. `sequenceDiagram` for interactions, `stateDiagram-v2` for lifecycles, `erDiagram` for data, `flowchart` for structure.
+- Docstrings on the public surface only: parameters, return value and what it throws.
 
 ## Docs: with `openspec/`
 
