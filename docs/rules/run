@@ -14,7 +14,7 @@ task="${1:-help}"
 markdown() { git ls-files -z '*.md' | xargs -0 uv run mdformat "$@"; }
 
 check() {
-  shellcheck run .githooks/*
+  shellcheck run .githooks/* scripts/*.sh
   uv run ruff check
   uv run pyright
   uv run pytest -q
