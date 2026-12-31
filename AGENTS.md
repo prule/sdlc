@@ -54,54 +54,14 @@ All of these must pass:
 
 ## Process
 
-One backlog item at a time, on a branch `feat/<item-slug>` from an up-to-date `develop`. The items are in
-[`BACKLOG.md`](BACKLOG.md). The OpenSpec change is named `b-<n>-<item-slug>`.
+Before you start a backlog item, read [`docs/rules/process/backlog-item.md`](docs/rules/process/backlog-item.md) and follow it. This project differs in these ways:
 
-Run all eight steps in one go, from the user's prompt to the merged PR, without pausing between steps.
-Stop and ask only when you cannot go on without the user:
+- **Branch**: work from `develop`, not `main`. Review the change since `develop`, and open the PR against it.
+- **Standards** (steps 1 and 3): these are `standards/`, `domain/` and the profile (`.claude/sdlc-profile.md`), with its implementation rules and code-review checklist.
+- **Merge** (step 8): merge the PR yourself, on the terms given there.
 
-- a review finding is a real trade-off with no clear answer in the docs (fix the clear ones, then ask about the rest);
-- the item's outcome is ambiguous, or meeting it needs a change of scope the item does not call for;
-- CI or a check fails and you cannot find the cause.
-
-A finding you choose not to fix is not a reason to stop: give the reason in the retro.
-
-The `openspec-*` skills say to stop: `openspec-propose` ends after planning and waits for a new
-request, and `openspec-update-change` asks before each edit. This process overrides both. A prompt to
-do a backlog item is the user's request for all eight steps, so when propose is done, go straight on
-to apply without waiting, and make update edits without asking.
-
-1. **Propose**: the user prompts with the item from `BACKLOG.md`. Set it to **In progress**. Run
-   `/openspec-propose` with it to write `openspec/changes/<change>/` (proposal, design, spec deltas,
-   tasks). You choose the design, within `standards/`, `domain/` and the profile (`.claude/sdlc-profile.md`).
-   Every "We know it's done when" check must map to a spec scenario.
-   `openspec validate <change> --strict` must pass.
-2. **Apply**: run `/openspec-apply-change` to work the tasks; done when every task you can do before the
-   PR is ticked, every scenario has a passing test and Verify passes.
-3. **Review**: run all three on the change since `develop`:
-   - `/openspec-verify-change`: does the code match the change's specs, design and tasks?
-   - `/ponytail:ponytail-review`: is it correct, safe, tested and minimal?
-   - `/code-review`: does it follow `standards/`, the engineering rules and the profile's code-review checklist, and achieve the item's outcome?
-4. **Fix**: fix every finding from any review (or record in the retro why not), and rerun Verify. If a
-   fix changes the behaviour, update the change's spec deltas and tasks to match
-   (`/openspec-update-change`).
-5. **Draft PR**: commit (Conventional Commits), push, and open a draft PR so CI runs on it. Tick the change's CI
-   task once the PR's checks are green; archive needs every task ticked.
-6. **Archive**: run `/openspec-archive-change` so the spec deltas merge into `openspec/specs/` and the
-   change moves to `openspec/changes/archive/`.
-7. **Retro**: run `/ponytail:ponytail-debt`, then write `retrospectives/b-<n>-<item-slug>.md` with the
-   five sections in [`retrospectives/README.md`](retrospectives/README.md).
-8. **PR**: set the backlog item to **Done** with its PR, commit the archived change, the updated specs
-   and the retro, push, fill in the PR body from `.github/pull_request_template.md` and mark the PR
-   ready. Once the checks are green on
-   the last commit, squash-merge it (`gh pr merge --squash`). Check before merging; never merge on red.
-
-A change that alters no behaviour (docs, dependencies, tooling) needs no backlog item: use a `chore/` or
-`docs/` branch and a PR, and pass Verify.
-
-The [sdlc-pipeline](https://github.com/prule/sdlc-pipeline) plugin's agents and gates built the earlier
-use cases. New work doesn't use them, but the process above still reads the plugin's profile
-(`.claude/sdlc-profile.md`) for implementation rules and the code-review checklist.
+The [sdlc-pipeline](https://github.com/prule/sdlc-pipeline) plugin's agents and gates built the earlier use cases.
+New work doesn't use them, only the plugin's profile.
 
 ## Engineering rules
 
