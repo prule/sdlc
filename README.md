@@ -47,6 +47,40 @@ If your tool does not expand the `@` lines below, open and read each of those fi
 
 Pull updates with `git subtree pull` and the same arguments. Merge a pull request that adds or pulls the rules with a merge commit: a squash removes the `git-subtree-split` line the next pull needs. Never edit the vendored copy; change this repo instead.
 
+## Shared process
+
+`process/backlog-item.md` holds the steps for delivering a backlog item with OpenSpec, from proposal to PR. A project that works this way points to its vendored copy from `AGENTS.md`, and lists only its differences:
+
+```markdown
+## Process
+
+Before you start a backlog item, read `docs/rules/process/backlog-item.md` and follow it. Here:
+
+- Merge: once CI is green on the last commit, squash-merge the PR.
+```
+
+Don't write `@` before the path: Claude Code would then load the file in every session, not only when it is needed. The project's history shows which process it used: `git log -- docs/rules/process`.
+
+## Light checks
+
+Tests can't find a fault in a docs-only change, so `./run verify` skips them when only Markdown or workflow files changed. `scripts/light-checks.sh` decides, and a project calls its vendored copy:
+
+```bash
+verify)
+  if docs/rules/scripts/light-checks.sh; then
+    echo "verify: only docs or workflows changed: light checks only, sonar-check not needed"
+    pnpm run verify:light # the format check, plus any check of the docs themselves
+  else
+    pnpm run verify
+  fi
+  ;;
+```
+
+- When the tests or the build read some Markdown, such as a blog's posts, pass a regex for it: `light-checks.sh '^content/'`.
+- In CI, add `paths-ignore: ['**.md']` under both `pull_request` and `push`, unless the build reads Markdown. Don't add it to a check that branch protection requires: GitHub leaves a skipped required check pending, which blocks the merge.
+- The build tool's own full task, here `pnpm run verify`, still runs everything.
+- A workflow file is only format-checked locally, so run any script it changes by hand.
+
 ## Why this shape
 
 Experiments with Claude Code found that about 1,000 words of concrete rules did everything a 22,000-word set of pages did, on a JVM service and a React PWA, for 15–16% less. A rule written as a summary ("Renovate, as a role") was ignored. The same rule written as a file to create ("`renovate.json` with `config:recommended`") was followed every time.

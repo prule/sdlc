@@ -6,6 +6,7 @@ Load these for an app with a user interface.
 
 - The app's menu has an About item showing the version, the build number and the git commit. Where the build number is the commit, show it once.
 - Take each value from the build, never from a constant in code. The version comes from the release; the commit from `git describe --always --dirty` (`CFBundleVersion` on macOS, a Vite `define` on the web).
+- An app with an About item ships releases, so release-please (`core.md`) sets its version, even when only its developer installs it.
 - Link to the GitHub repo only when it is public, and to the app's website when it has one.
 - On macOS, use the standard panel (`orderFrontStandardAboutPanel`) with the links in its credits.
 
