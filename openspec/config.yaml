@@ -68,7 +68,7 @@ rules:
     - "Runtime-mode (H2 default) scenarios assert only that the endpoint responds with seeded data in the documented shape; never order, filtering, exact result sets or paging on H2 — put those acceptance checks on Testcontainers Postgres (standards/testing.md §3)."
   tasks:
     - End with a task to run Verify (`CLAUDE.md`), then a task to tick once the draft PR's CI checks are green.
-    - tasks.md never edits `BACKLOG.md`. A follow-up goes in the design and the retro; the process steps in `CLAUDE.md` set the item's status.
+    - tasks.md never edits `BACKLOG.md`. A follow-up goes in the design and the retro; the process steps in `docs/rules/process/backlog-item.md` set the item's status.
     - "Order tasks: (1) OpenAPI spec, (2) generate stubs, (3) domain, (4) application/ports, (5) outbound adapters + migration, (6) inbound controller, (7) tests at each layer."
     - "Each task should be completable in under ~2 hours."
     - "Every spec #### Scenario is covered by a test that sends the scenario's exact request or input; the task names that test and cites the spec requirement by name. Copy acceptance checks from the spec text, never from a ticket's paraphrase of them."

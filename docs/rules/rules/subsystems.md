@@ -9,7 +9,7 @@ Build once what many features share.
 - If it is missing, build it before the feature, in its own commit, with tests and a line in `docs/subsystems.md`: name, entry point, usage. This is in scope.
 - Build only what the first caller needs, behind an interface a second can use unchanged.
 - Stop and ask only for a decision these rules and the ADRs do not settle, such as a new datastore or message broker.
-- `CLAUDE.md` links to `docs/subsystems.md`.
+- `AGENTS.md` links to `docs/subsystems.md`.
 
 ## Subsystems: sagas
 
