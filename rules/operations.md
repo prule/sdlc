@@ -23,3 +23,4 @@
 - An error boundary around each major region (navigation, main content, each significant widget), never only around the whole app.
 - An optimistic update rolls back visibly on failure.
 - Show when the user is offline and when work is queued.
+- Expose `/version.json` with `docs/rules/scripts/write-version.sh`, served `no-cache`, never precached.
